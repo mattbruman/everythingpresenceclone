@@ -1,0 +1,28 @@
+# Everything Presence Lite board base, adapted for these DIY LD2450 boards.
+#
+# Vendored from clintongormley/everything-presence-pro-grid
+# (firmware/common/everything-presence-lite-base.yaml) with the model-specific
+# hardware these boards do not have removed:
+#   - no BH1750 illuminance sensor -> no I2C bus; `epp_set_env_calibration`
+#     keeps its signature (the integration sends all three offsets in one call
+#     and ESPHome matches by name AND arguments) but only logs
+#   - no status LED on GPIO14 -> no `light:` entity
+#
+# What the integration needs from this file is the `esphome.project` identity
+# and the API action surface.
+
+esphome:
+  project:
+    name: EverythingSmartTechnology.Everything Presence Lite
+
+api:
+  actions:
+    - action: epp_set_env_calibration
+      variables:
+        temperature_offset: float
+        humidity_offset: float
+        illuminance_offset: float
+      then:
+        - lambda: |-
+            ESP_LOGI("epp", "epp_set_env_calibration: no environment sensors on this DIY board; ignoring (%.1f/%.1f/%.1f)",
+                     temperature_offset, humidity_offset, illuminance_offset);
