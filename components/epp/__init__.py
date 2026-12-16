@@ -14,6 +14,23 @@ CODEOWNERS = ["@clintongormley"]
 DEPENDENCIES = ["json"]
 AUTO_LOAD = ["binary_sensor", "sensor", "text_sensor", "switch"]
 
+_LIB_NAMES = ("epp_zone_engine", "epp_component_helpers")
+
+# The dashboard's remote build ships a bundle of files it discovers from the
+# config (packages, includes, external_components). These lib dirs are only
+# referenced from Python, so register them explicitly or the remote build
+# fails with "Local library directory does not exist".
+try:
+    from esphome.bundle import add_bundle_file
+
+    _lib_root = Path(__file__).resolve().parents[2] / "lib"
+    for _name in _LIB_NAMES:
+        for _f in sorted((_lib_root / _name).rglob("*")):
+            if _f.is_file():
+                add_bundle_file(_f)
+except ImportError:
+    pass
+
 epp_ns = cg.esphome_ns.namespace("epp")
 EPPComponent = epp_ns.class_("EPPComponent", cg.Component)
 
@@ -89,7 +106,7 @@ async def to_code(config):
     # Named by file:// URL: ESPHome's ESP-IDF build converts libraries to IDF
     # components and ignores PlatformIO's lib_extra_dirs.
     lib_dir = Path(__file__).resolve().parents[2] / "lib"
-    for name in ("epp_zone_engine", "epp_component_helpers"):
+    for name in _LIB_NAMES:
         cg.add_library(name, None, (lib_dir / name).as_uri())
 
     # Device tracking binary sensor
