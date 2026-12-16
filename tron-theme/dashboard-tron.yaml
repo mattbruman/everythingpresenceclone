@@ -19,20 +19,6 @@ cards:
       rows: 2
     card_mod:
       style: |
-        @font-face {
-          font-family: 'Orbitron';
-          font-style: normal;
-          font-weight: 400 900;
-          font-display: swap;
-          src: url('/local/fonts/orbitron-latin.woff2') format('woff2');
-        }
-        @font-face {
-          font-family: 'Share Tech Mono';
-          font-style: normal;
-          font-weight: 400;
-          font-display: swap;
-          src: url('/local/fonts/share-tech-mono-latin.woff2') format('woff2');
-        }
         ha-card {
           background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
           border: 1px solid rgba(0, 229, 255, 0.45);
@@ -43,6 +29,8 @@ cards:
           --card-primary-color: #9df6ff;
           --card-secondary-font-size: 15px;
           --card-secondary-color: #cdeeff;
+          font-family: 'Orbitron', 'Segoe UI', sans-serif;
+          --card-secondary-font-family: 'Share Tech Mono', monospace;
         }
         ha-card .primary {
           font-family: 'Orbitron', 'Segoe UI', sans-serif !important;
