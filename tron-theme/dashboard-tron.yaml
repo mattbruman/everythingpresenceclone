@@ -1,0 +1,728 @@
+type: grid
+column_span: 1
+theme: tron
+cards:
+  - type: custom:mushroom-template-card
+    entity: weather.pirateweather
+    primary: '{{ now().strftime(''%-I:%M %p'') }}'
+    secondary: >-
+      {{ now().strftime('%a, %b %-d') }} · {{ states('sensor.home_weather_temp')
+      | float(0) | round(0) | int }}°F · {{ states('weather.pirateweather') |
+      replace('-',' ') | title }}
+    layout: horizontal
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#weather'
+    grid_options:
+      columns: 12
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.45);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 16px rgba(0, 229, 255, 0.18), inset 0 0 24px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 32px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #7df9ff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #9fd7ea;
+        }
+        ha-card .primary {
+          letter-spacing: 3px;
+          text-shadow: 0 0 14px rgba(0, 229, 255, 0.9), 0 0 40px rgba(0, 229, 255, 0.4);
+        }
+        ha-card .secondary {
+          color: #d6f2ff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-alarm-control-panel-card
+    entity: alarm_control_panel.house
+    states: []
+    fill_container: true
+    primary_info: state
+    secondary_info: last-changed
+    layout: horizontal
+    grid_options:
+      columns: 12
+      rows: 1
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid var(--tron-accent);
+          border-radius: 4px;
+          box-shadow: 0 0 3px var(--tron-glow), 0 0 14px var(--tron-glow-soft), inset 0 0 22px var(--tron-glow-inset);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          {% if is_state('alarm_control_panel.house','disarmed') %}
+          --tron-accent: rgba(255, 158, 44, 0.55);
+          --tron-glow: rgba(255, 158, 44, 0.5);
+          --tron-glow-soft: rgba(255, 158, 44, 0.2);
+          --tron-glow-inset: rgba(255, 158, 44, 0.05);
+          --icon-color: rgb(255, 158, 44);
+          --shape-color: rgba(255, 158, 44, 0.12);
+          {% elif states('alarm_control_panel.house') in ['pending','triggering'] %}
+          --tron-accent: rgba(255, 68, 68, 0.65);
+          --tron-glow: rgba(255, 68, 68, 0.6);
+          --tron-glow-soft: rgba(255, 68, 68, 0.25);
+          --tron-glow-inset: rgba(255, 68, 68, 0.08);
+          --icon-color: rgb(255, 64, 64);
+          --shape-color: rgba(255, 64, 64, 0.15);
+          {% else %}
+          --tron-accent: rgba(0, 229, 255, 0.45);
+          --tron-glow: rgba(0, 229, 255, 0.5);
+          --tron-glow-soft: rgba(0, 229, 255, 0.18);
+          --tron-glow-inset: rgba(0, 229, 255, 0.05);
+          --icon-color: rgb(0, 229, 255);
+          --shape-color: rgba(0, 229, 255, 0.12);
+          {% endif %}
+        }
+        mushroom-shape-icon {
+          filter: drop-shadow(0 0 5px var(--icon-color, rgb(0, 229, 255)));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    multiline_secondary: true
+    tap_action:
+      action: more-info
+    entity: lock.front_door_lock_locked
+    primary: Locks
+    secondary: >-
+      {% set m = {'lock.side_door_lock_locked':['Side
+      Door','unlocked'],'lock.front_door_lock_locked':['Front
+      Door','unlocked'],'lock.laboratory_deadbolt':['Lab','unlocked'],'binary_sensor.ecolink_door_window_sensor_sensor_11':['Patio
+      Door','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ (ns.n | join(', ') ~ ' Unlocked') if ns.n else 'All Locked' }}
+    icon: >-
+      {% set m = {'lock.side_door_lock_locked':['Side
+      Door','unlocked'],'lock.front_door_lock_locked':['Front
+      Door','unlocked'],'lock.laboratory_deadbolt':['Lab','unlocked'],'binary_sensor.ecolink_door_window_sensor_sensor_11':['Patio
+      Door','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'mdi:lock-open-alert' if ns.n else 'mdi:lock-check' }}
+    icon_color: >-
+      {% set m = {'lock.side_door_lock_locked':['Side
+      Door','unlocked'],'lock.front_door_lock_locked':['Front
+      Door','unlocked'],'lock.laboratory_deadbolt':['Lab','unlocked'],'binary_sensor.ecolink_door_window_sensor_sensor_11':['Patio
+      Door','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'red' if ns.n else 'cyan' }}
+    color: >-
+      {% set m = {'lock.side_door_lock_locked':['Side
+      Door','unlocked'],'lock.front_door_lock_locked':['Front
+      Door','unlocked'],'lock.laboratory_deadbolt':['Lab','unlocked'],'binary_sensor.ecolink_door_window_sensor_sensor_11':['Patio
+      Door','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'red' if ns.n else 'cyan' }}
+    badge_icon: >-
+      {% set m = {'lock.side_door_lock_locked':['Side
+      Door','unlocked'],'lock.front_door_lock_locked':['Front
+      Door','unlocked'],'lock.laboratory_deadbolt':['Lab','unlocked'],'binary_sensor.ecolink_door_window_sensor_sensor_11':['Patio
+      Door','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'mdi:alert-circle-outline' if ns.n else '' }}
+    badge_color: red
+    grid_options:
+      columns: 4
+      rows: 2
+    vertical: true
+    features_position: bottom
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid var(--tron-accent);
+          border-radius: 4px;
+          box-shadow: 0 0 3px var(--tron-glow), 0 0 14px var(--tron-glow-soft), inset 0 0 22px var(--tron-glow-inset);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          {% set alert = is_state('lock.side_door_lock_locked','unlocked')
+             or is_state('lock.front_door_lock_locked','unlocked')
+             or is_state('lock.laboratory_deadbolt','unlocked')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_11','on') %}
+          {% if alert %}
+          --tron-accent: rgba(255, 68, 68, 0.65);
+          --tron-glow: rgba(255, 68, 68, 0.6);
+          --tron-glow-soft: rgba(255, 68, 68, 0.25);
+          --tron-glow-inset: rgba(255, 68, 68, 0.08);
+          --icon-color: rgb(255, 64, 64);
+          --shape-color: rgba(255, 64, 64, 0.15);
+          {% else %}
+          --tron-accent: rgba(0, 229, 255, 0.45);
+          --tron-glow: rgba(0, 229, 255, 0.5);
+          --tron-glow-soft: rgba(0, 229, 255, 0.18);
+          --tron-glow-inset: rgba(0, 229, 255, 0.05);
+          --icon-color: rgb(0, 229, 255);
+          --shape-color: rgba(0, 229, 255, 0.12);
+          {% endif %}
+        }
+        mushroom-shape-icon {
+          filter: drop-shadow(0 0 5px var(--icon-color, rgb(0, 229, 255)));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    layout: vertical
+    fill_container: true
+    multiline_secondary: true
+    tap_action:
+      action: more-info
+    primary: Doors
+    secondary: >-
+      {% set m =
+      {'binary_sensor.linear_nortek_security_control_llc_wadwaz_1_door_window_sensor_sensor':['Front
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_13':['Side
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_10':['Patio
+      Door','on'],'binary_sensor.garage_door_open_sensor_contact':['Garage
+      Door','on'],'binary_sensor.gate_sensor_any':['Gate','on']} %}{% set ns =
+      namespace(n=[]) %}{% for e, v in m.items() %}{% if is_state(e, v[1]) %}{%
+      set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor %}{{ (ns.n | join(', ') ~
+      ' Open') if ns.n else 'All Closed' }}
+    icon: >-
+      {% set m =
+      {'binary_sensor.linear_nortek_security_control_llc_wadwaz_1_door_window_sensor_sensor':['Front
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_13':['Side
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_10':['Patio
+      Door','on'],'binary_sensor.garage_door_open_sensor_contact':['Garage
+      Door','on'],'binary_sensor.gate_sensor_any':['Gate','on']} %}{% set ns =
+      namespace(n=[]) %}{% for e, v in m.items() %}{% if is_state(e, v[1]) %}{%
+      set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor %}{{ 'mdi:door-open' if
+      ns.n else 'mdi:door-closed-lock' }}
+    icon_color: >-
+      {% set m =
+      {'binary_sensor.linear_nortek_security_control_llc_wadwaz_1_door_window_sensor_sensor':['Front
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_13':['Side
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_10':['Patio
+      Door','on'],'binary_sensor.garage_door_open_sensor_contact':['Garage
+      Door','on'],'binary_sensor.gate_sensor_any':['Gate','on']} %}{% set ns =
+      namespace(n=[]) %}{% for e, v in m.items() %}{% if is_state(e, v[1]) %}{%
+      set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor %}{{ 'red' if ns.n else
+      'cyan' }}
+    badge_icon: >-
+      {% set m =
+      {'binary_sensor.linear_nortek_security_control_llc_wadwaz_1_door_window_sensor_sensor':['Front
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_13':['Side
+      Door','on'],'binary_sensor.ecolink_door_window_sensor_sensor_10':['Patio
+      Door','on'],'binary_sensor.garage_door_open_sensor_contact':['Garage
+      Door','on'],'binary_sensor.gate_sensor_any':['Gate','on']} %}{% set ns =
+      namespace(n=[]) %}{% for e, v in m.items() %}{% if is_state(e, v[1]) %}{%
+      set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor %}{{
+      'mdi:alert-circle-outline' if ns.n else '' }}
+    badge_color: red
+    grid_options:
+      columns: 4
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid var(--tron-accent);
+          border-radius: 4px;
+          box-shadow: 0 0 3px var(--tron-glow), 0 0 14px var(--tron-glow-soft), inset 0 0 22px var(--tron-glow-inset);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          {% set alert = is_state('binary_sensor.linear_nortek_security_control_llc_wadwaz_1_door_window_sensor_sensor','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_13','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_10','on')
+             or is_state('binary_sensor.garage_door_open_sensor_contact','on')
+             or is_state('binary_sensor.gate_sensor_any','on') %}
+          {% if alert %}
+          --tron-accent: rgba(255, 68, 68, 0.65);
+          --tron-glow: rgba(255, 68, 68, 0.6);
+          --tron-glow-soft: rgba(255, 68, 68, 0.25);
+          --tron-glow-inset: rgba(255, 68, 68, 0.08);
+          --icon-color: rgb(255, 64, 64);
+          --shape-color: rgba(255, 64, 64, 0.15);
+          {% else %}
+          --tron-accent: rgba(0, 229, 255, 0.45);
+          --tron-glow: rgba(0, 229, 255, 0.5);
+          --tron-glow-soft: rgba(0, 229, 255, 0.18);
+          --tron-glow-inset: rgba(0, 229, 255, 0.05);
+          --icon-color: rgb(0, 229, 255);
+          --shape-color: rgba(0, 229, 255, 0.12);
+          {% endif %}
+        }
+        mushroom-shape-icon {
+          filter: drop-shadow(0 0 5px var(--icon-color, rgb(0, 229, 255)));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    layout: vertical
+    fill_container: true
+    multiline_secondary: true
+    tap_action:
+      action: more-info
+    primary: Windows
+    secondary: >-
+      {% set m = {'binary_sensor.dining_room_north_window_sensor':['Dining
+      North','on'],'binary_sensor.ecolink_door_window_dining_west_left':['Dining
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_8':['Dining
+      West
+      R','on'],'binary_sensor.ecolink_door_window_sensor_sensor_6':['Bathroom','on'],'binary_sensor.ecolink_door_window_sensor_sensor_12':['Kitchen
+      North','on'],'binary_sensor.ecolink_door_window_sensor_sensor_9':['Kitchen
+      East','on'],'binary_sensor.ecolink_door_window_sensor_sensor_4':['Luke
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_5':['Luke
+      West R','on'],'binary_sensor.luke_s_room_lukes_south_window_sensor':['Luke
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor_2':['Emma
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor':['Emma
+      East','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ (ns.n | join(', ') ~ ' Open') if ns.n else 'All Closed' }}
+    icon: >-
+      {% set m = {'binary_sensor.dining_room_north_window_sensor':['Dining
+      North','on'],'binary_sensor.ecolink_door_window_dining_west_left':['Dining
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_8':['Dining
+      West
+      R','on'],'binary_sensor.ecolink_door_window_sensor_sensor_6':['Bathroom','on'],'binary_sensor.ecolink_door_window_sensor_sensor_12':['Kitchen
+      North','on'],'binary_sensor.ecolink_door_window_sensor_sensor_9':['Kitchen
+      East','on'],'binary_sensor.ecolink_door_window_sensor_sensor_4':['Luke
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_5':['Luke
+      West R','on'],'binary_sensor.luke_s_room_lukes_south_window_sensor':['Luke
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor_2':['Emma
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor':['Emma
+      East','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'mdi:window-open' if ns.n else 'mdi:window-closed' }}
+    icon_color: >-
+      {% set m = {'binary_sensor.dining_room_north_window_sensor':['Dining
+      North','on'],'binary_sensor.ecolink_door_window_dining_west_left':['Dining
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_8':['Dining
+      West
+      R','on'],'binary_sensor.ecolink_door_window_sensor_sensor_6':['Bathroom','on'],'binary_sensor.ecolink_door_window_sensor_sensor_12':['Kitchen
+      North','on'],'binary_sensor.ecolink_door_window_sensor_sensor_9':['Kitchen
+      East','on'],'binary_sensor.ecolink_door_window_sensor_sensor_4':['Luke
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_5':['Luke
+      West R','on'],'binary_sensor.luke_s_room_lukes_south_window_sensor':['Luke
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor_2':['Emma
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor':['Emma
+      East','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'red' if ns.n else 'cyan' }}
+    badge_icon: >-
+      {% set m = {'binary_sensor.dining_room_north_window_sensor':['Dining
+      North','on'],'binary_sensor.ecolink_door_window_dining_west_left':['Dining
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_8':['Dining
+      West
+      R','on'],'binary_sensor.ecolink_door_window_sensor_sensor_6':['Bathroom','on'],'binary_sensor.ecolink_door_window_sensor_sensor_12':['Kitchen
+      North','on'],'binary_sensor.ecolink_door_window_sensor_sensor_9':['Kitchen
+      East','on'],'binary_sensor.ecolink_door_window_sensor_sensor_4':['Luke
+      West L','on'],'binary_sensor.ecolink_door_window_sensor_sensor_5':['Luke
+      West R','on'],'binary_sensor.luke_s_room_lukes_south_window_sensor':['Luke
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor_2':['Emma
+      South','on'],'binary_sensor.ecolink_door_window_sensor_sensor':['Emma
+      East','on']} %}{% set ns = namespace(n=[]) %}{% for e, v in m.items() %}{%
+      if is_state(e, v[1]) %}{% set ns.n = ns.n + [v[0]] %}{% endif %}{% endfor
+      %}{{ 'mdi:alert-circle-outline' if ns.n else '' }}
+    badge_color: red
+    grid_options:
+      columns: 4
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid var(--tron-accent);
+          border-radius: 4px;
+          box-shadow: 0 0 3px var(--tron-glow), 0 0 14px var(--tron-glow-soft), inset 0 0 22px var(--tron-glow-inset);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          {% set alert = is_state('binary_sensor.dining_room_north_window_sensor','on')
+             or is_state('binary_sensor.ecolink_door_window_dining_west_left','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_8','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_6','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_12','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_9','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_4','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_5','on')
+             or is_state('binary_sensor.luke_s_room_lukes_south_window_sensor','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor_2','on')
+             or is_state('binary_sensor.ecolink_door_window_sensor_sensor','on') %}
+          {% if alert %}
+          --tron-accent: rgba(255, 68, 68, 0.65);
+          --tron-glow: rgba(255, 68, 68, 0.6);
+          --tron-glow-soft: rgba(255, 68, 68, 0.25);
+          --tron-glow-inset: rgba(255, 68, 68, 0.08);
+          --icon-color: rgb(255, 64, 64);
+          --shape-color: rgba(255, 64, 64, 0.15);
+          {% else %}
+          --tron-accent: rgba(0, 229, 255, 0.45);
+          --tron-glow: rgba(0, 229, 255, 0.5);
+          --tron-glow-soft: rgba(0, 229, 255, 0.18);
+          --tron-glow-inset: rgba(0, 229, 255, 0.05);
+          --icon-color: rgb(0, 229, 255);
+          --shape-color: rgba(0, 229, 255, 0.12);
+          {% endif %}
+        }
+        mushroom-shape-icon {
+          filter: drop-shadow(0 0 5px var(--icon-color, rgb(0, 229, 255)));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Rooms
+    secondary: 14 rooms
+    picture: /local/floorplan/icons/rooms.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#rooms'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Lights
+    secondary: '{{ states.light | selectattr(''state'',''eq'',''on'') | list | count }} on'
+    picture: /local/floorplan/icons/lights.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#lights'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Cameras
+    secondary: Live view
+    picture: /local/floorplan/icons/cameras.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#cameras'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Climate
+    secondary: >-
+      {{ states('sensor.livingroom_temperature') | float(0) | round(0) | int
+      }}°F inside
+    picture: /local/floorplan/icons/climate.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#climate'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Hot Tub
+    secondary: '{{ states(''climate.spa_thermostat'') | title }}'
+    picture: /local/floorplan/icons/hottub.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#hottub'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: EV9
+    secondary: '{{ states(''sensor.ev9_ev_battery'') | int(0) }}%'
+    picture: /local/floorplan/icons/ev9.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#ev9'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Weather
+    secondary: '{{ states(''sensor.home_weather_temp'') | float(0) | round(0) | int }}°F'
+    picture: /local/floorplan/icons/weather.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#weather'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }
+  - type: custom:mushroom-template-card
+    primary: Alerts
+    secondary: >-
+      {{ states.sensor | selectattr('attributes.device_class','defined') |
+      selectattr('attributes.device_class','eq','battery') |
+      map(attribute='state') | select('is_number') | map('float') |
+      select('lt',20) | list | count }} low
+    picture: /local/floorplan/icons/alerts.png
+    layout: vertical
+    fill_container: true
+    tap_action:
+      action: navigate
+      navigation_path: '#alerts'
+    grid_options:
+      columns: 3
+      rows: 2
+    card_mod:
+      style: |
+        ha-card {
+          background: linear-gradient(165deg, rgba(0, 34, 48, 0.55), rgba(0, 8, 14, 0.85));
+          border: 1px solid rgba(0, 229, 255, 0.40);
+          border-radius: 4px;
+          box-shadow: 0 0 3px rgba(0, 229, 255, 0.45), 0 0 14px rgba(0, 229, 255, 0.15), inset 0 0 22px rgba(0, 229, 255, 0.05);
+          --card-primary-font-size: 16px;
+          --card-primary-font-weight: 700;
+          --card-primary-color: #f4fdff;
+          --card-secondary-font-size: 13px;
+          --card-secondary-color: #cdeeff;
+          --shape-color: rgba(0, 229, 255, 0.14);
+        }
+        ha-card img {
+          filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.5));
+        }
+        ha-card .primary {
+          color: #f4fdff;
+          font-weight: 700;
+          letter-spacing: 0.5px;
+          text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 229, 255, 0.55);
+        }
+        ha-card .secondary {
+          color: #cdeeff;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(0, 229, 255, 0.35);
+        }

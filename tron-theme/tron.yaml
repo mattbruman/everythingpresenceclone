@@ -1,0 +1,113 @@
+# Tron — a neon cyan Home Assistant theme for Mushroom cards
+# Dark "Grid" surfaces, glowing cyan borders, angular 4px corners.
+#
+# Install: place in <config>/themes/ and enable in your user profile.
+
+tron:
+  # ── Material palette ─────────────────────────────────────────────
+  primary-color: "#00e5ff"
+  accent-color: "#7df9ff"
+  red-color: "#ff3355"
+  pink-color: "#ff5c8a"
+  purple-color: "#b46bff"
+  deep-purple-color: "#8a5cff"
+  indigo-color: "#5c8aff"
+  blue-color: "#38b6ff"
+  light-blue-color: "#00e5ff"
+  cyan-color: "#00e5ff"
+  teal-color: "#1fd8c8"
+  green-color: "#2ee6a8"
+  light-green-color: "#6cf7c5"
+  lime-color: "#b8f76c"
+  yellow-color: "#ffd85c"
+  amber-color: "#ffb84c"
+  orange-color: "#ff9e2c"
+  deep-orange-color: "#ff6a3c"
+  brown-color: "#a17a5c"
+  light-grey-color: "#9fb9c9"
+  grey-color: "#4e7a93"
+  dark-grey-color: "#22384a"
+  blue-grey-color: "#37536b"
+  error-color: "#ff3355"
+  warning-color: "#ff9e2c"
+  success-color: "#2ee6a8"
+  info-color: "#00e5ff"
+
+  # ── Surfaces ─────────────────────────────────────────────────────
+  primary-background-color: "#02060c"
+  secondary-background-color: "#050c16"
+  card-background-color: "rgba(4, 14, 24, 0.86)"
+  ha-card-background: "rgba(4, 14, 24, 0.86)"
+  divider-color: "rgba(0, 229, 255, 0.18)"
+
+  # ── Cards: angular corners, neon trace + glow ────────────────────
+  ha-card-border-radius: 4px
+  ha-card-border-width: 1px
+  ha-card-border-color: "rgba(0, 229, 255, 0.40)"
+  ha-card-box-shadow: >-
+    0 0 2px rgba(0, 229, 255, 0.50),
+    0 0 14px rgba(0, 229, 255, 0.16),
+    inset 0 0 22px rgba(0, 229, 255, 0.05)
+
+  # ── Text ─────────────────────────────────────────────────────────
+  primary-text-color: "#dff6ff"
+  secondary-text-color: "#6fa8c2"
+  text-primary-color: "#02121b"
+  text-secondary-color: "#9fd7ea"
+  disabled-text-color: "#3d5b6e"
+  state-icon-unavailable-color: "#3d5b6e"
+
+  # ── Icons / states ───────────────────────────────────────────────
+  state-icon-color: "#00e5ff"
+  state-icon-active-color: "#00e5ff"
+  paper-item-icon-color: "#4e7a93"
+  paper-item-icon-active-color: "#00e5ff"
+  label-badge-background-color: "rgba(0, 229, 255, 0.12)"
+  label-badge-text-color: "#dff6ff"
+
+  # ── Header & sidebar ─────────────────────────────────────────────
+  app-header-background-color: "rgba(2, 6, 12, 0.88)"
+  app-header-text-color: "#bfefff"
+  app-header-edit-background-color: "#050c16"
+  app-header-edit-text-color: "#00e5ff"
+  sidebar-background-color: "rgba(3, 8, 15, 0.92)"
+  sidebar-icon-color: "#4e7a93"
+  sidebar-text-color: "#9fd7ea"
+  sidebar-selected-icon-color: "#00e5ff"
+  sidebar-selected-text-color: "#00e5ff"
+
+  # ── Controls ─────────────────────────────────────────────────────
+  switch-checked-button-color: "#00e5ff"
+  switch-checked-track-color: "rgba(0, 229, 255, 0.35)"
+  switch-unchecked-button-color: "#3d5b6e"
+  switch-unchecked-track-color: "#0d1c28"
+  slider-thumb-color: "#00e5ff"
+  slider-track-color: "#0d1c28"
+  slider-track-active-color: "#00e5ff"
+  paper-slider-active-color: "#00e5ff"
+  paper-slider-knob-color: "#00e5ff"
+  input-fill-color: "rgba(0, 229, 255, 0.06)"
+  input-ink-color: "#dff6ff"
+  input-idle-line-color: "rgba(0, 229, 255, 0.25)"
+  input-hover-line-color: "#00e5ff"
+  input-focused-line-color: "#00e5ff"
+
+  # ── Mushroom ─────────────────────────────────────────────────────
+  mushroom-border-radius: 4px
+  mushroom-title-color: "#dff6ff"
+  mushroom-subtitle-color: "#6fa8c2"
+  mushroom-caption-color: "#5890a8"
+  mushroom-primary-color: "#eafbff"
+  mushroom-secondary-color: "#6fa8c2"
+
+  # Card typography: brighter defaults so card words stay readable
+  card-primary-color: "#eafbff"
+  card-primary-font-weight: 600
+  card-secondary-color: "#bfe3f5"
+
+  # ── Dashboard background: the Grid ───────────────────────────────
+  lovelace-background: >-
+    linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(0, 229, 255, 0.05) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 229, 255, 0.14), transparent),
+    linear-gradient(180deg, #02060c 0%, #030a13 55%, #02060c 100%)
